@@ -19,9 +19,9 @@ credited automatically: check the Paystack dashboard afterwards.
    - `supabase/migrations/20261030140000_momo_deposits_and_paystack_toggle.sql`
 3. **Deploy the Edge Functions**:
    - `verify-deposit` (new): confirms Paystack deposits
-   - `process-order` and `r2b-proxy`: replaced with disabled stubs (the
-     Refer2Bundle API is no longer used). Delete them from the dashboard and
-     remove the `REFER2BUNDLE_API_KEY` secret when convenient.
+   - `process-order` and `r2b-proxy` (Refer2Bundle) have since been removed
+     entirely: the functions, their code, and their database leftovers
+     (migration `20261126090000_remove_refer2bundle.sql`).
 4. **Publish the new `index.html`**: merge this branch into `main` and point
    GitHub Pages at `main` (Settings → Pages → Branch: `main`, `/ (root)`).
 
