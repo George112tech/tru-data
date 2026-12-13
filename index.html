@@ -217,8 +217,6 @@
 .animate__animated{animation-duration:.3s;animation-fill-mode:both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .animate__fadeIn{animation-name:fadeIn}
-@keyframes slideInUp{from{transform:translate3d(0,100%,0);visibility:visible}to{transform:translate3d(0,0,0)}}
-.animate__slideInUp{animation-name:slideInUp}
 @media print,(prefers-reduced-motion:reduce){.animate__animated{animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}}
 :root {
   --bg-primary:#ffffff;--bg-secondary:#f1f5f9;--bg-tertiary:#e2e8f0;--bg-card:#ffffff;--bg-elevated:#ffffff;
@@ -239,15 +237,11 @@ body{font-family:'Inter','Inter Fallback','Plus Jakarta Sans',sans-serif;scroll-
 .network-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.3),transparent 70%);opacity:0;transition:opacity .3s ease;}
 .network-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 25px 50px -12px rgb(0 0 0/.25);}
 .network-card:hover::before{opacity:1;}
-#admin-actions-bar{display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:100;}
-.wa-float{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#25d366 0%,#128c7e 100%);color:white;border-radius:50%;text-align:center;font-size:28px;box-shadow:0 10px 40px rgba(37,211,102,.4);z-index:100;width:60px;height:60px;display:flex;align-items:center;justify-content:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);animation:pulse-whatsapp 2s infinite;}
-.wa-float:hover{transform:scale(1.1) rotate(10deg);box-shadow:0 15px 50px rgba(37,211,102,.6);}
 @keyframes pulse-whatsapp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.7);}70%{box-shadow:0 0 0 20px rgba(37,211,102,0);}}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
 @keyframes gradient-shift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
 @keyframes slide-up{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
 @keyframes scale-in{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
-@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
 @keyframes spin{to{transform:rotate(360deg);}}
 .animate-float{animation:float 6s ease-in-out infinite;}
 .animate-gradient{background-size:200% 200%;}
@@ -263,15 +257,10 @@ body{font-family:'Inter','Inter Fallback','Plus Jakarta Sans',sans-serif;scroll-
 .cta-button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .6s ease;}
 .cta-button:hover::before{left:100%;}
 .cta-button:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--shadow-glow);}
-.admin-btn{position:relative;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);border:none;cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
-.admin-btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.4) 0%,transparent 70%);opacity:0;transition:opacity .3s ease;}
-.admin-btn:hover::after{opacity:1;}
-.admin-btn:active{transform:scale(.95);}
 .status-badge{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.65rem;letter-spacing:.05em;}
 .table-row{transition:all .3s ease;border-bottom:1px solid var(--border-color);}
 .table-row:hover{background-color:rgba(220,38,38,.05);}
 .table-row:last-child{border-bottom:none;}
-.glass-enhanced{background:rgba(255,255,255,.95);backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(220,38,38,.2);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);}
 input,select{background-color:var(--bg-tertiary);border:2px solid transparent;color:var(--text-primary);transition:all .3s ease;}
 input:focus,select:focus{border-color:var(--accent-primary);box-shadow:0 0 0 4px rgba(220,38,38,.1);outline:none;background-color:var(--bg-card);}
 ::-webkit-scrollbar{width:8px;height:8px;}
@@ -361,30 +350,17 @@ textarea.ui-dlg-input{min-height:84px;resize:vertical;line-height:1.45;}
 }
 @media (prefers-reduced-motion:reduce){.ui-dlg,.ui-dlg-card{animation:none!important;}}
 .price-tag{display:inline-flex;align-items:center;padding:.25rem .75rem;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:white;border-radius:9999px;font-weight:700;font-size:.875rem;box-shadow:0 4px 15px -3px rgba(220,38,38,.4);}
-@media(max-width:768px){.hero-logo{max-width:200px;}.wa-float{width:50px;height:50px;font-size:24px;bottom:20px;right:20px;}}
-@media print{.wa-float,#admin-actions-bar,nav{display:none!important;}}
-.provider-selection{margin-bottom:1.5rem;}
-.provider-selection-title{font-size:.875rem;font-weight:700;margin-bottom:.75rem;color:var(--text-primary);text-align:center;}
-.provider-buttons{display:flex;gap:1rem;}
-.provider-btn{flex:1;padding:1rem;border:2px solid var(--border-color);border-radius:1rem;background:var(--bg-tertiary);color:var(--text-secondary);font-weight:700;font-size:.875rem;cursor:pointer;transition:all .3s ease;display:flex;flex-direction:column;align-items:center;gap:.5rem;}
-.provider-btn:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
-.provider-btn.selected{border-color:var(--accent-primary);background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:white;}
-.provider-btn svg{width:24px;height:24px;}
+@media(max-width:768px){.hero-logo{max-width:200px;}}
+@media print{nav{display:none!important;}}
 .wallet-card{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:white;border-radius:1.5rem;padding:1.5rem;position:relative;overflow:hidden;box-shadow:var(--shadow-xl);}
 .wallet-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 60%);transform:rotate(45deg);}
 .wallet-balance{font-size:2.5rem;font-weight:800;position:relative;z-index:1;}
 .wallet-label{font-size:.875rem;opacity:.9;text-transform:uppercase;letter-spacing:.05em;position:relative;z-index:1;}
-.view-wallet-btn{background:rgba(255,255,255,.9);color:var(--accent-primary);border:2px solid rgba(255,255,255,.5);box-shadow:0 4px 15px rgba(0,0,0,.2);transition:all .3s ease;position:relative;z-index:10;cursor:pointer;pointer-events:auto;}
-.view-wallet-btn:hover{background:white;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3);border-color:white;}
-.loading-shimmer{background:linear-gradient(90deg,var(--bg-tertiary) 25%,var(--bg-secondary) 50%,var(--bg-tertiary) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:.5rem;}
-.error-message{color:var(--accent-danger);font-size:.875rem;margin-top:.5rem;padding:.5rem;background:rgba(239,68,68,.1);border-radius:.5rem;border-left:3px solid var(--accent-danger);}
 /* My Orders status pills */
 .order-status-pending{background:#fef9c3;color:#854d0e;}
 .order-status-processing{background:#dbeafe;color:#1e40af;}
 .order-status-completed{background:#dcfce7;color:#166534;}
 .order-status-deleted{background:#fee2e2;color:#991b1b;}
-.pricing-mode-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .7rem;border-radius:9999px;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
-.pricing-mode-system{background:rgba(16,185,129,.12);color:#059669;border:1px solid rgba(16,185,129,.25);}
 .admin-tab-btn{padding:.55rem 1.1rem;border-radius:.7rem;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .25s ease;border:none;text-transform:uppercase;letter-spacing:.04em;}
 .admin-tab-btn.active{background:linear-gradient(135deg,#dc2626,#ef4444);color:white;box-shadow:0 4px 12px rgba(220,38,38,.3);}
 .admin-tab-btn:not(.active){background:var(--bg-tertiary);color:var(--text-secondary);}
@@ -408,7 +384,6 @@ html.ann-floating .apk-float{display:none!important;}
 .announcement-icon{display:inline-flex;margin-right:.5rem;animation:bounce 2s infinite;}
 @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 /* Admin message composer */
-.msg-composer{background:var(--bg-secondary);border-radius:1.5rem;padding:1.5rem;margin-bottom:2rem;}
 
 /* ===== APK DOWNLOAD BUTTON ===== */
 .apk-float{position:fixed;bottom:100px;right:30px;z-index:99;display:flex;flex-direction:column;align-items:center;gap:6px;}
@@ -438,7 +413,6 @@ button.is-busy{position:relative;color:transparent!important;pointer-events:none
 button.is-busy>*{visibility:hidden;}
 button.is-busy::after{content:'';position:absolute;left:50%;top:50%;width:1.15em;height:1.15em;margin:-.575em 0 0 -.575em;border:2px solid var(--busy-c,#fff);border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;visibility:visible;}
 .row-pending{opacity:.55;transition:opacity .2s;}
-.row-leaving{opacity:0;transform:translateX(12px);transition:opacity .25s,transform .25s;}
 .balance-flash{animation:bal-flash .9s ease;}
 @keyframes bal-flash{from{opacity:.35;}to{opacity:1;}}
 #toast-container{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;}
@@ -583,7 +557,7 @@ body:has(.order-modal) .apk-float{display:none!important;}
 @keyframes app-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes app-pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 6px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 /* Site pages inside the app: softer, layered reds instead of flat bright red. */
-.app-shell .cta-button,.app-shell .price-tag,.app-shell .btn-confirm-process{background:var(--grad-btn)!important;}
+.app-shell .cta-button,.app-shell .price-tag{background:var(--grad-btn)!important;}
 .app-shell .wallet-card{background:radial-gradient(120% 90% at 105% -10%,rgba(255,120,100,.35),transparent 55%),linear-gradient(145deg,#5F1010 0%,#8E1616 45%,#C0262D 100%);}
 .app-shell .admin-tab-btn.active{background:var(--grad-btn);box-shadow:0 4px 12px rgba(142,22,22,.3);}
 .app-shell .text-red-600{color:#B91C1C;}
@@ -700,24 +674,6 @@ body:has(.order-modal) .apk-float{display:none!important;}
     </div>
   </div>
 </footer>
-
-<div id="admin-actions-bar" class="w-[90%] max-w-lg glass-enhanced text-white p-5 rounded-2xl shadow-2xl flex flex-col gap-4 border animate__animated animate__slideInUp">
-  <div class="flex flex-col">
-    <span class="text-[10px] font-black uppercase text-red-400 tracking-widest mb-1">Active Processing</span>
-    <span id="active-order-label" class="text-sm font-bold truncate max-w-[250px] text-slate-900"></span>
-  </div>
-  <div class="bg-slate-100 rounded-xl p-3">
-    <p class="text-xs font-semibold mb-2 text-slate-700">Select Provider for Direct Order:</p>
-    <div class="flex gap-2 mb-2">
-      <button onclick="selectProvider('patupaa')" id="btn-patupaa" class="flex-1 py-2 px-3 rounded-lg bg-red-600 text-white text-xs font-bold transition-all">Patupaa</button>
-    </div>
-    <p class="text-[10px] opacity-75 text-slate-600">You will be redirected to complete the order on Patupaa.</p>
-  </div>
-  <div class="flex gap-3 justify-end">
-    <button onclick="cancelActiveProcess()" class="admin-btn px-4 py-2.5 text-[11px] font-bold bg-slate-200 text-slate-700 rounded-xl hover:bg-slate-300 transition-all">Dismiss</button>
-    <button id="global-fulfill-btn" class="admin-btn px-5 py-2.5 text-[11px] font-black bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl shadow-lg hover:shadow-green-500/30 transition-all text-white">&#10003; Confirm &amp; Fulfill</button>
-  </div>
-</div>
 
 <!-- WhatsApp float removed; users contact via Report Order button -->
 
@@ -1170,7 +1126,7 @@ async function refreshBundles(force){
 }
 
 
-let state={view:'landing',isAdmin:false,isDirectMode:false,orders:[],searchQuery:'',networkFilter:'all',activeOrderData:null,selectedProvider:'patupaa',currentProcessingOrder:null,confirmationSelectedProvider:'patupaa',user:null,userProfile:null,depositAmount:'',isLoading:false,connectionError:null,announcement:null,
+let state={view:'landing',isAdmin:false,orders:[],searchQuery:'',networkFilter:'all',activeOrderData:null,currentProcessingOrder:null,user:null,userProfile:null,depositAmount:'',isLoading:false,connectionError:null,announcement:null,
 
   adminTab:'orders'
 };
@@ -1370,12 +1326,6 @@ function copyText(text,label){
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,()=>showToast(text,4000,'info'));
   else showToast(text,4000,'info');
 }
-function selectProvider(p){state.selectedProvider=p;}
-function selectConfirmationProvider(p){
-  state.confirmationSelectedProvider=p;
-  document.querySelectorAll('.provider-btn').forEach(b=>b.classList.remove('selected'));
-  document.getElementById('btn-patupaa-confirm')?.classList.add('selected');
-}
 function closeAdminConfirmation(){state.currentProcessingOrder=null;}
 function confirmProcessOrder(){
   const o=state.currentProcessingOrder;if(!o) return;
@@ -1418,7 +1368,7 @@ async function logoutUser(){
 function resetUserState(){
   document.getElementById('terms-gate')?.remove();
   if(state.audit) state.audit={...state.audit,rows:[],q:'',cat:'',who:'',more:false,error:null};
-  state.user=null;state.userProfile=null;state.isAdmin=false;state.isDirectMode=false;state.activeOrderData=null;
+  state.user=null;state.userProfile=null;state.isAdmin=false;state.activeOrderData=null;
   state.orders=[];state.ordersLoaded=false;
   store.clearUser();viewCache.clear();seenStatus.clear();
   startLive();
@@ -1556,7 +1506,6 @@ function renderHome(){
   if(!state.user) return `<div class="min-h-screen flex items-center justify-center px-4"><div class="max-w-md w-full card-theme p-8 rounded-3xl text-center animate-scale-in"><div class="w-20 h-20 bg-gradient-to-br from-red-600 to-red-500 rounded-full mx-auto mb-6 flex items-center justify-center"><svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div><h2 class="text-2xl font-black mb-4">Login Required</h2><p class="text-muted-theme mb-8">Please sign in or create an account to purchase data bundles.</p><div class="flex flex-col gap-3"><button onclick="navigateTo('login')" class="cta-button text-white py-4 rounded-2xl font-bold text-lg">Sign In</button><button onclick="navigateTo('register')" class="py-4 rounded-2xl font-bold text-slate-600 border-2 border-slate-200 hover:border-red-500 transition-all">Create Account</button><button onclick="navigateTo('track')" class="py-4 rounded-2xl font-bold text-red-700 bg-red-50 border-2 border-red-200 hover:border-red-500 transition-all flex items-center justify-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>Track an order</button></div><div class="mt-6 pt-6 border-t border-slate-200"><p class="text-xs font-bold uppercase text-slate-500 mb-3">Or buy without an account</p><div class="grid grid-cols-3 gap-2">${Object.keys(NETWORKS).map(n=>`<button onclick="navigateTo('network','${n}')" class="py-3 rounded-xl border-2 border-slate-200 font-bold text-sm hover:border-red-500">${esc(NETWORKS[n].name.replace(' Ghana',''))}</button>`).join('')}</div><p class="text-xs text-muted-theme mt-3">Pay with MoMo or card. No account needed.</p></div></div></div>`;
   const bal=state.userProfile?parseFloat(state.userProfile.balance||0):0;
   return `<div class="animate__animated animate__fadeIn">
-    ${state.isDirectMode?'<div class="bg-gradient-to-r from-red-600 to-red-500 text-white py-3 text-center text-xs font-black uppercase tracking-widest animate-pulse shadow-lg">Direct Order Mode Active</div>':''}
     <!-- HERO SECTION: matches image design -->
     <section class="relative text-white overflow-hidden" style="background:linear-gradient(135deg,#7b0e0e 0%,#a01515 40%,#8b1111 70%,#2d0a0a 100%);min-height:340px;">
       <div class="absolute inset-0" style="background:radial-gradient(ellipse at 80% 50%,rgba(180,30,30,0.4) 0%,transparent 60%);"></div>
@@ -3887,7 +3836,6 @@ window.showProcessConfirmation=async function(ref){
   state.currentProcessingOrder=order;
   confirmProcessOrder();
 };
-function cancelActiveProcess(){document.getElementById('admin-actions-bar').style.display='none';state.isDirectMode=false;state.activeOrderData=null;}
 // Guest orders paid with Paystack can be refunded from here (guest-refund Edge Function).
 function guestCanRefund(o){return !o.user_id&&!!o.guest_phone&&/^GST-/.test(o.paystack_reference||'')&&(o.guest_paid_with||'paystack')==='paystack'&&!['pending','processing','processed','requesting'].includes(o.guest_refund_status);}
 function guestRefundBadge(o){
@@ -4413,7 +4361,6 @@ async function appLogout(){if(await uiConfirm('You can sign back in any time.',{
 function render(){
   const app=document.getElementById('app-view'),extended=document.getElementById('extended-content');
   updateAuthUI();
-  document.getElementById('admin-actions-bar').style.display='none';
   const sig=state.view+'|'+JSON.stringify(state.params??null);
   const same=sig===lastRenderSig;lastRenderSig=sig;
   app.classList.toggle('no-anim',same);
@@ -4725,7 +4672,7 @@ function openAdminEntry(){
 }
 function isEmptySpace(t){
   if(!(t instanceof Element)) return false;
-  if(t.closest('a,button,input,select,textarea,label,option,summary,[onclick],[contenteditable],img,svg,video,code,pre,table,#mobile-menu,#toast-container,#admin-order-confirmation,#admin-actions-bar,.apk-float')) return false;
+  if(t.closest('a,button,input,select,textarea,label,option,summary,[onclick],[contenteditable],img,svg,video,code,pre,table,#mobile-menu,#toast-container,.apk-float')) return false;
   for(const n of t.childNodes) if(n.nodeType===3&&n.textContent.trim()) return false;
   return true;
 }
@@ -4770,7 +4717,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
   if(WEB_SHELL) setupWebShell();
   restoreCachedSession();
   state.announcement=store.get('announcement')||null;
-  document.getElementById('global-fulfill-btn').addEventListener('click',()=>{if(state.activeOrderData) handleOrderButton();});
   if(RESET_LINK) state.reset=RESET_LINK;
   const recovering=!!RESET_LINK;
   if(RESET_LINK) navigateTo('reset-password',null,{replace:true});
