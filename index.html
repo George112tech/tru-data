@@ -371,13 +371,17 @@ textarea.ui-dlg-input{min-height:84px;resize:vertical;line-height:1.45;}
 /* The red edge glows (opacity only, so the phone does not repaint the banner on every frame). */
 .announcement-banner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(248,113,113,.9),rgba(248,113,113,0));animation:ann-glow 2s ease-in-out infinite;will-change:opacity;pointer-events:none;}
 @keyframes ann-glow{0%,100%{opacity:0;}50%{opacity:1;}}
-/* Landing page: the announcement floats over the bottom of the screen, so it never pushes the page down when it arrives. */
-#ann-float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:120;max-width:560px;margin:0 auto;animation:ann-up .35s cubic-bezier(.2,.9,.3,1) both;}
-#ann-float .announcement-banner{margin:0;padding:1rem 2.75rem 1rem 1.25rem;}
-#ann-float .announcement-main{font-size:1.05rem;}#ann-float .announcement-sub{font-size:.9rem;}
-.ann-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#991b1b;background:rgba(255,255,255,.7);border:0;z-index:1;}
-@keyframes ann-up{from{transform:translateY(120%);opacity:0;}to{transform:none;opacity:1;}}
-html.ann-floating .apk-float{display:none!important;}
+/* The broadcast takes over the whole screen on every visit (site and app) until
+   the customer closes it, so they read it before they go on. */
+#ann-overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:rgba(15,23,42,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:ann-fade .25s ease both;overscroll-behavior:contain;}
+#ann-overlay .ann-card{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;background:linear-gradient(135deg,#ffffff 0%,#fef2f2 100%);border-radius:1.5rem;border-top:6px solid var(--accent-primary);padding:2.25rem 1.75rem 2rem;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);animation:ann-pop .3s cubic-bezier(.2,.9,.3,1) both;}
+#ann-overlay .announcement-main{font-size:1.4rem;}
+.ann-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#991b1b;background:rgba(255,255,255,.85);border:1px solid rgba(153,27,27,.15);box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:1;cursor:pointer;}
+.ann-close:hover{background:#fff;}
+@keyframes ann-fade{from{opacity:0;}to{opacity:1;}}
+@keyframes ann-pop{from{transform:translateY(16px) scale(.96);opacity:0;}to{transform:none;opacity:1;}}
+html.ann-open,html.ann-open body{overflow:hidden;}
+html.ann-open .apk-float,html.ann-open .wa-float{display:none!important;}
 .announcement-main{font-size:1.25rem;font-weight:800;margin-bottom:.5rem;color:#991b1b;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere;}
 .announcement-sub{font-size:1rem;color:#7f1d1d;opacity:.9;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;}
 .ann-input{resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;}
@@ -3946,22 +3950,44 @@ async function loadAnnouncement(){
   const ann=await fetchAnnouncement();
   state.announcement=ann;store.set('announcement',ann);
   paintHtml('announcement-slot',announcementHtml(ann));
-  syncLandingAnnouncement();
+  syncAnnouncementOverlay();
 }
-// The floating announcement on the website's landing page (closed ones stay closed).
 function annKey(a){return a?String(a.id)+'|'+String(a.created_at||''):'';}
-function syncLandingAnnouncement(){
-  const ann=state.announcement,show=state.view==='landing'&&!APP_SHELL&&!!ann;
-  let closed='';try{closed=sessionStorage.getItem('tru:ann-closed')||'';}catch(e){}
-  let el=document.getElementById('ann-float');
-  if(!show||closed===annKey(ann)){if(el) el.remove();document.documentElement.classList.remove('ann-floating');return;}
-  const html=announcementHtml(ann).replace('<div class="announcement-banner animate-scale-in">','<div class="announcement-banner" role="status"><button type="button" class="ann-close" aria-label="Close announcement" onclick="closeLandingAnnouncement()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>').replace('<div class="max-w-4xl mx-auto px-4 pt-6">','<div>');
-  if(!el){el=document.createElement('div');el.id='ann-float';document.body.appendChild(el);}
-  paintHtml(el,html);document.documentElement.classList.add('ann-floating');
+/* Full-screen broadcast. It pops up on every visit (a fresh page load or app
+   open) over the site and the app, and the customer closes it with the X or the
+   Continue button, which also takes them to the homepage. Dismissals are kept
+   only for this page load (in memory), so the next visit shows it again. A newly
+   posted broadcast (a different key) pops up even if an older one was closed. */
+const annDismissed=new Set();let annShownKey='';
+function announcementOverlayHtml(ann){
+  return`<div class="ann-card" role="alertdialog" aria-modal="true" aria-label="Announcement from TRU Data">
+    <button type="button" class="ann-close" aria-label="Close and go to the homepage" onclick="closeAnnouncementOverlay()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="flex items-start gap-3">
+      <span class="announcement-icon"><svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg></span>
+      <div class="flex-1 min-w-0">
+        <div class="announcement-main">${esc(ann.main_message)}</div>
+        ${ann.sub_message?`<div class="announcement-sub">${esc(ann.sub_message)}</div>`:''}
+      </div>
+    </div>
+    <button type="button" onclick="closeAnnouncementOverlay()" class="mt-6 w-full cta-button text-white px-6 py-3.5 rounded-2xl font-black">Continue to TRU Data</button>
+  </div>`;
 }
-function closeLandingAnnouncement(){
-  try{sessionStorage.setItem('tru:ann-closed',annKey(state.announcement));}catch(e){}
-  syncLandingAnnouncement();
+function syncAnnouncementOverlay(){
+  const ann=state.announcement,key=annKey(ann);
+  let el=document.getElementById('ann-overlay');
+  const show=!!ann&&!annDismissed.has(key);
+  if(!show){if(el) el.remove();annShownKey='';document.documentElement.classList.remove('ann-open');return;}
+  if(el&&annShownKey===key) return; // already showing this one; don't rebuild
+  if(!el){el=document.createElement('div');el.id='ann-overlay';el.addEventListener('keydown',e=>{if(e.key==='Escape') closeAnnouncementOverlay();});document.body.appendChild(el);}
+  paintHtml(el,announcementOverlayHtml(ann));
+  annShownKey=key;document.documentElement.classList.add('ann-open');
+  try{el.querySelector('.ann-close')?.focus({preventScroll:true});}catch(e){}
+}
+function closeAnnouncementOverlay(){
+  annDismissed.add(annKey(state.announcement));
+  const el=document.getElementById('ann-overlay');if(el) el.remove();
+  annShownKey='';document.documentElement.classList.remove('ann-open');
+  navigateTo(state.user?'home':'landing');
 }
 
 //@admin-begin
@@ -4400,7 +4426,7 @@ function render(){
     default: navigateTo(state.user?'home':'landing',null,{replace:true});return;
   }
   if(state.activeOrderData){const m=document.createElement('div');m.innerHTML=renderOrderForm();app.appendChild(m.firstElementChild);appSheetDrag();}
-  syncLandingAnnouncement();
+  syncAnnouncementOverlay();
   if(focusId){const el=document.getElementById(focusId);if(el){try{el.focus({preventScroll:true});}catch(e){}}}
   paintBalance();
   loadViewData();
