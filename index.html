@@ -3975,7 +3975,9 @@ function announcementOverlayHtml(ann){
 function syncAnnouncementOverlay(){
   const ann=state.announcement,key=annKey(ann);
   let el=document.getElementById('ann-overlay');
-  const show=!!ann&&!annDismissed.has(key);
+  // Admins don't get the broadcast takeover (they post it). isAdmin is restored
+  // from cache before the first paint, so an admin never even sees a flash.
+  const show=!!ann&&!state.isAdmin&&!annDismissed.has(key);
   if(!show){if(el) el.remove();annShownKey='';document.documentElement.classList.remove('ann-open');return;}
   if(el&&annShownKey===key) return; // already showing this one; don't rebuild
   if(!el){el=document.createElement('div');el.id='ann-overlay';el.addEventListener('keydown',e=>{if(e.key==='Escape') closeAnnouncementOverlay();});document.body.appendChild(el);}
